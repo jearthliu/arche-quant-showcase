@@ -12,7 +12,7 @@ This roadmap covers public artifacts only. It does not promise release of produc
 
 ## Next candidates
 
-- [ ] Sanitized interface screenshots
+- [x] Sanitized interface screenshots
 - [ ] Example SignalEvidence and ApprovedIntent schemas
 - [ ] Synthetic market-data quality-gate example
 - [ ] Shadow-mode execution walkthrough
