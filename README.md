@@ -72,3 +72,6 @@ This showcase intentionally excludes account identifiers, credentials, private s
 Active private development. The documents in this repository describe architecture and engineering practice; they are not claims that every production workflow has completed live external acceptance.
 
 > Signal is not order. Request success is not terminal state.
+## License
+
+Documentation and image assets are available under [CC BY 4.0](LICENSE).
