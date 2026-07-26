@@ -14,7 +14,29 @@ This repository presents the public product architecture, safety model, and deli
 | [Roadmap](ROADMAP.md) | What is public now and what may be released next |
 | [Security policy](SECURITY.md) | Safe disclosure and public-data boundary |
 
-## Product loop
+## Product Gallery
+
+### Strategy screening with visible evidence
+
+![Archē Quant strategy screener showing a selected strategy and ranked market results](assets/screener-results.png)
+
+A selected strategy exposes its trigger description, hit count, ranking, market metrics, and signal labels on the real product page.
+
+### Stock analysis and key price levels
+
+![Archē Quant stock analysis showing a candlestick chart and key price levels](assets/stock-analysis.png)
+
+The analysis workspace combines daily candles, moving averages, volume, support/resistance, channel levels, pivot points, and volume-profile levels.
+
+### Simulated trading control plane
+
+![Archē Quant simulated trading dashboard showing account analytics, allocation, equity curve, and runtime controls](assets/simulated-trading.png)
+
+> **Simulation notice:** this screenshot uses a simulated account. All asset, position, profit/loss, and order values are non-production demonstration data and do not represent real funds or live brokerage authority.
+
+The trading workspace exposes account freshness, allocation, equity history, strategy runtime, signal queue, risk-gate state, orders, fills, and reconciliation evidence.
+
+> Screenshots intentionally exclude account identifiers, credentials, broker configuration, and internal endpoints.## Product loop
 
 ```text
 AI research → data screening → backtest → live monitoring
