@@ -2,9 +2,19 @@
 
 > An evidence-driven AI quantitative workstation for China's A-share market.
 
-This repository presents the public product architecture and engineering principles of **Archē Quant**. The production source code, trading credentials, market data, and broker integration remain private.
+This repository presents the public product architecture, safety model, and delivery principles of **Archē Quant**. Production source code, trading credentials, proprietary market data, and broker integrations remain private.
 
-## What it connects
+## Start here
+
+| Document | What it shows |
+|---|---|
+| [Product tour](docs/product-tour.md) | The end-to-end user workflow and visible outcomes |
+| [System architecture](docs/architecture.md) | Data, research, agent, execution, and observability boundaries |
+| [Safety model](docs/safety-model.md) | Authorization, market-data, broker, and reconciliation gates |
+| [Roadmap](ROADMAP.md) | What is public now and what may be released next |
+| [Security policy](SECURITY.md) | Safe disclosure and public-data boundary |
+
+## Product loop
 
 ```text
 AI research → data screening → backtest → live monitoring
@@ -13,37 +23,15 @@ AI research → data screening → backtest → live monitoring
 
 Archē Quant is designed as a complete decision and execution workspace rather than an isolated strategy script.
 
-## Product surface
+## What makes it different
 
-- Multi-factor stock screening and strategy research
-- Historical backtesting and result interpretation
-- Real-time market monitoring and degraded-state visibility
-- AI-assisted analysis through controlled tool calling
-- QMT execution integration with explicit authorization boundaries
-- Order, fill, position, and reconciliation views
+- **Visible evidence:** a feature is not complete until the real page, data path, and user interaction agree.
+- **Data truth:** incomplete market snapshots do not replace the last validated full snapshot.
+- **Explicit authority:** strategy signals never become orders without risk and authorization gates.
+- **External closure:** request acceptance is not treated as a fill, cancellation, or final state.
+- **Fail-closed operation:** unknown permissions, stale data, broker ambiguity, or reconciliation mismatch halt consequential writes.
 
-## Safety architecture
-
-```mermaid
-flowchart LR
-    S["Strategy"] --> E["SignalEvidence"]
-    E --> R["RiskGate"]
-    R --> A["ApprovedIntent"]
-    A --> B["Broker"]
-    B --> C["Reconcile"]
-    C -->|Mismatch or unknown| H["HALT / CHECK"]
-```
-
-Core rules:
-
-- A signal is not an order.
-- A successful request is not a completed trade.
-- Every real write requires current authorization and pre-dispatch checks.
-- Unknown broker or reconciliation state remains unknown.
-- Market data degradation is shown explicitly; stale data is never presented as fresh.
-- Final acceptance requires both a visible user workflow and an external terminal-state check.
-
-## Technology
+## Core stack
 
 | Layer | Stack |
 |---|---|
@@ -51,22 +39,14 @@ Core rules:
 | Backend | FastAPI, Polars, DuckDB, vectorbt |
 | Agent runtime | Tool calling with explicit capability boundaries |
 | Data | Parquet, market-data providers, QMT |
-| Delivery | Containerized deployment and health probes |
+| Delivery | Containerized services, health probes, durable event records |
 
 ## Public boundary
 
-This showcase intentionally excludes:
-
-- Trading account identifiers and credentials
-- Proprietary market data
-- Private strategy parameters
-- Broker endpoints and operational logs
-- Source code that could enable unauthorized trading
+This showcase intentionally excludes account identifiers, credentials, private strategies, proprietary market data, broker endpoints, operational logs, and code that could enable unauthorized trading.
 
 ## Status
 
-Active private development. Public documentation will expand as components become safe and useful to release.
+Active private development. The documents in this repository describe architecture and engineering practice; they are not claims that every production workflow has completed live external acceptance.
 
-## Contact
-
-Open an issue in this repository for architecture and engineering discussions.
+> Signal is not order. Request success is not terminal state.
